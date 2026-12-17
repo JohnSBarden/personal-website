@@ -1,0 +1,120 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<h1 class="signature-wrap">
+  <span class="sr-only">{text}</span>
+  <svg
+    class="signature"
+    viewBox="0 0 900 190"
+    aria-hidden="true"
+    focusable="false"
+    data-signature
+  >
+    <text x="20" y="140" class="sig-text">{text}</text>
+  </svg>
+</h1>
+
+<style>
+  .signature-wrap {
+    margin: 0;
+    line-height: 1;
+  }
+  .signature {
+    width: min(100%, 640px);
+    height: auto;
+    overflow: visible;
+  }
+  .sig-text {
+    font-family: var(--font-script);
+    font-size: 150px;
+    fill: var(--ink);
+    stroke: var(--ink);
+    stroke-width: 0;
+  }
+
+  /* Only hide + animate when JS is available to start the sequence. */
+  :global(.js) .signature {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  :global(.js) .sig-text {
+    fill: transparent;
+    stroke-width: 1.4;
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+  }
+  :global(.js.is-ready) .signature {
+    animation: sig-wipe 2.1s cubic-bezier(0.55, 0.1, 0.35, 1) 0.15s forwards;
+  }
+  :global(.js.is-ready) .sig-text {
+    animation:
+      sig-draw 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.15s forwards,
+      sig-fill 1s ease 1.7s forwards;
+  }
+
+  @keyframes sig-wipe {
+    to {
+      clip-path: inset(-20% -5% -20% -5%);
+    }
+  }
+  @keyframes sig-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes sig-fill {
+    to {
+      fill: var(--ink);
+      stroke-width: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .signature,
+    :global(.js.is-ready) .signature {
+      clip-path: none;
+      animation: none;
+    }
+    :global(.js) .sig-text,
+    :global(.js.is-ready) .sig-text {
+      fill: var(--ink);
+      stroke-width: 0;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>("[data-signature]");
+  const root = document.documentElement;
+
+  function fitViewBox() {
+    const text = svg?.querySelector("text");
+    if (!svg || !text) return;
+    const box = text.getBBox();
+    if (!box.width) return;
+    // Pad generously: script swashes overhang their advance widths.
+    const padL = box.height * 0.02;
+    const padR = box.height * 0.2;
+    const padY = box.height * 0.12;
+    svg.setAttribute(
+      "viewBox",
+      `${box.x - padL} ${box.y - padY} ${box.width + padL + padR} ${box.height + padY * 2}`,
+    );
+  }
+
+  function start() {
+    if (root.classList.contains("is-ready")) return;
+    fitViewBox();
+    requestAnimationFrame(() => root.classList.add("is-ready"));
+  }
+
+  // Wait for the script face so we measure and draw the real glyphs, but never hang on it.
+  Promise.race([
+    document.fonts.load('150px "Great Vibes"'),
+    new Promise((r) => setTimeout(r, 1500)),
+  ]).finally(start);
+</script>

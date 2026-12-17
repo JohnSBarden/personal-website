@@ -1,0 +1,98 @@
+---
+import Logo from "./Logo.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+import { profile } from "../data/profile";
+
+interface Props {
+  current?: "home" | "projects";
+}
+const { current = "home" } = Astro.props;
+const links = [
+  { href: "/#experience", label: "Experience", key: "experience" },
+  { href: "/projects", label: "Projects", key: "projects" },
+  { href: "#contact", label: "Contact", key: "contact" },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label={`${profile.name}, home`}>
+      <Logo size={36} class="brand-mark" />
+      <span class="brand-name">{profile.name}</span>
+    </a>
+    <nav aria-label="Primary">
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={l.key === current ? "page" : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--header-bg);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 34px);
+    height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .brand :global(.brand-mark) {
+    border-radius: 9px;
+    transition: transform 0.3s var(--ease);
+  }
+  .brand:hover :global(.brand-mark) {
+    transform: rotate(-6deg) scale(1.04);
+  }
+  nav {
+    margin-left: auto;
+    display: flex;
+    gap: clamp(16px, 3vw, 34px);
+  }
+  nav a {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover {
+    color: var(--ink);
+  }
+  nav a[aria-current="page"] {
+    color: var(--ink);
+  }
+  @media (max-width: 600px) {
+    .brand-name {
+      display: none;
+    }
+    .header-inner {
+      gap: 14px;
+    }
+    nav {
+      gap: 14px;
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found — John S. Barden">
+  <main class="nf container">
+    <p class="eyebrow">404</p>
+    <h1>This page doesn't exist.</h1>
+    <a class="btn btn-primary" href="/">Back to home</a>
+  </main>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 44px);
+  }
+</style>

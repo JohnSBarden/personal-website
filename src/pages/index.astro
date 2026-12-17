@@ -1,0 +1,353 @@
+---
+import Base from "../layouts/Base.astro";
+import Signature from "../components/Signature.astro";
+import Portrait from "../components/Portrait.astro";
+import Icon from "../components/Icon.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { profile, experience, internships, education, toolkit } from "../data/profile";
+
+---
+
+<Base>
+  <SiteHeader current="home" />
+
+  <main>
+    <section class="hero container" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="eyebrow" data-reveal style="--d: 0">{profile.title}</p>
+        <Signature text={profile.name} />
+        <p id="intro" class="headline" data-reveal style="--d: 1600">{profile.headline}</p>
+        <div class="bio" data-reveal style="--d: 1800">
+          {profile.bio.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="actions" data-reveal style="--d: 2000">
+          {
+            profile.email ? (
+              <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+                <Icon name="mail" /> Email me
+              </a>
+            ) : (
+              <a class="btn btn-primary" href={profile.links.linkedin} rel="noopener">
+                <Icon name="linkedin" /> Connect on LinkedIn
+              </a>
+            )
+          }
+          <a class="btn btn-ghost" href="#experience">
+            View experience <Icon name="arrow" />
+          </a>
+        </div>
+      </div>
+      <div class="hero-media" data-reveal style="--d: 300">
+        <Portrait name={profile.name} stats={profile.stats} focus={profile.focus} />
+      </div>
+    </section>
+
+    <section id="experience" class="section container" aria-labelledby="exp-title">
+      <div class="section-head">
+        <p class="eyebrow">Experience</p>
+        <h2 id="exp-title">Where I've worked</h2>
+      </div>
+      <ol class="timeline">
+        {
+          experience.map((r) => (
+            <li class="role">
+              <div class="role-meta">
+                <span class="period">{r.span}</span>
+              </div>
+              <div class="role-body">
+                <h3>
+                  {r.org}
+                  {r.location && <span class="location">{r.location}</span>}
+                </h3>
+                <p class="role-title">{r.title}</p>
+                {r.summary && <p class="role-summary">{r.summary}</p>}
+              </div>
+            </li>
+          ))
+        }
+        <li class="role role-compact">
+          <div class="role-meta">
+            <span class="period">Internships</span>
+          </div>
+          <details class="intern">
+            <summary>
+              {internships.length} internships, {internships.at(-1)?.year}–{internships[0]?.year}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 9.3a1 1 0 0 1 1.4 0L12 13.2l3.9-3.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0L6.7 10.7a1 1 0 0 1 0-1.4z" fill="currentColor" /></svg>
+            </summary>
+            <ul class="compact-list">
+              {
+                internships.map((i) => (
+                  <li>
+                    {i.org}, {i.year}
+                  </li>
+                ))
+              }
+            </ul>
+          </details>
+        </li>
+        <li class="role role-compact">
+          <div class="role-meta">
+            <span class="period">Education</span>
+          </div>
+          <ul class="compact-list">
+            <li>
+              {education.degree} · {education.school}, {education.period}
+            </li>
+            {education.honors.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="toolkit" class="section container" aria-labelledby="tk-title">
+      <div class="section-head">
+        <p class="eyebrow">Toolkit</p>
+        <h2 id="tk-title">What I work with</h2>
+      </div>
+      <div class="toolkit">
+        {
+          toolkit.map((g) => (
+            <div class="tk-group">
+              <h3>{g.group}</h3>
+              <ul>
+                {g.items.map((i) => (
+                  <li>{i}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</Base>
+
+<style>
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 96px);
+    padding-top: clamp(40px, 8vh, 96px);
+    padding-bottom: clamp(64px, 12vh, 128px);
+    min-height: calc(100svh - 72px);
+  }
+  .hero-copy {
+    display: grid;
+    gap: 22px;
+  }
+  .hero-copy .eyebrow {
+    margin-bottom: -8px;
+  }
+  .headline {
+    font-size: clamp(21px, 2.1vw, 25px);
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    max-width: 34ch;
+  }
+  .bio {
+    display: grid;
+    gap: 14px;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  /* Sections */
+  .section {
+    padding-block: clamp(64px, 10vw, 120px);
+    background: linear-gradient(var(--line), var(--line)) top center / calc(100% - 2 * var(--gutter)) 1px
+      no-repeat;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+    gap: clamp(32px, 6vw, 96px);
+  }
+  .section-head {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    position: sticky;
+    top: 104px;
+    height: fit-content;
+  }
+  .section-head h2 {
+    font-size: clamp(28px, 3vw, 36px);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .role {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .role:first-child {
+    padding-top: 0;
+  }
+  .role:last-child {
+    border-bottom: 0;
+  }
+  .period {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+    top: 4px;
+  }
+  .role-body h3 {
+    font-size: 20px;
+  }
+  .role-body h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .location {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .role-title {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: 4px;
+  }
+  .role-summary {
+    color: var(--muted);
+    margin-top: 10px;
+    max-width: 62ch;
+  }
+  .role-compact {
+    padding-block: 20px;
+  }
+  .compact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .intern summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--muted);
+    font-size: 15px;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .intern summary::-webkit-details-marker {
+    display: none;
+  }
+  .intern summary:hover {
+    color: var(--ink);
+  }
+  .intern summary svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s var(--ease);
+  }
+  .intern[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .intern .compact-list {
+    margin-top: 8px;
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
+  }
+  .toolkit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .tk-group {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+  .tk-group h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .tk-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .tk-group li::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+      padding-top: 32px;
+    }
+    .hero-media {
+      order: -1;
+      width: min(78%, 340px);
+      margin-inline: auto;
+    }
+    .section {
+      grid-template-columns: 1fr;
+    }
+    .section-head {
+      position: static;
+    }
+  }
+  @media (max-width: 600px) {
+    .role {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .toolkit {
+      grid-template-columns: 1fr;
+    }
+    .actions {
+      justify-content: center;
+    }
+  }
+</style>

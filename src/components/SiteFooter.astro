@@ -1,0 +1,136 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { profile } from "../data/profile";
+
+const socials = [
+  { name: "linkedin", label: "LinkedIn", href: profile.links.linkedin },
+  { name: "github", label: "GitHub", href: profile.links.github },
+  { name: "bluesky", label: "Bluesky", href: profile.links.bluesky },
+] as const;
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-cta">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build something reliable.</h2>
+      <p class="footer-sub">
+        I'm always glad to talk about engineering, teams, and interesting problems.
+      </p>
+    </div>
+    <ul class="socials" aria-label="Profiles">
+      {
+        profile.email && (
+          <li>
+            <a href={`mailto:${profile.email}`}>
+              <Icon name="mail" />
+              <span>Email</span>
+            </a>
+          </li>
+        )
+      }
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href} rel="noopener me">
+              <Icon name={s.name} />
+              <span>{s.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="container legal">
+    <span class="sig"><Logo size={22} /> © {year} {profile.name}</span>
+    <span>Built with Astro</span>
+  </div>
+</footer>
+
+<style>
+  /* Footer */
+  .site-footer {
+    background: var(--footer-bg);
+    color: #e0c5c3;
+    padding-top: clamp(64px, 10vw, 112px);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 64px;
+  }
+  .footer-cta {
+    display: grid;
+    gap: 12px;
+  }
+  .footer-cta .eyebrow {
+    color: var(--rose);
+  }
+  .footer-cta h2 {
+    color: #fff0ee;
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+  .footer-sub {
+    max-width: 48ch;
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgb(244 179 175 / 0.3);
+    color: #fff0ee;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .socials a:hover {
+    background: rgb(244 179 175 / 0.12);
+    border-color: var(--rose);
+  }
+  .socials :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
+  .legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 24px;
+    border-top: 1px solid rgb(244 179 175 / 0.15);
+    font-size: 13px;
+    color: #a9c0c4;
+  }
+  .sig {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .socials {
+      width: 100%;
+      justify-content: center;
+    }
+    .legal {
+      flex-direction: column;
+    }
+  }
+</style>
