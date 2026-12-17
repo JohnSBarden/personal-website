@@ -10,7 +10,7 @@ import { projects } from "../data/projects";
 
 <Base
   title={`Projects — ${profile.name}`}
-  description="Side projects by John S. Barden: PoCLImon and footui, with more on the way."
+  description="Side projects by John S. Barden: Lineup, PoCLImon and footui."
 >
   <SiteHeader current="projects" />
 
@@ -19,7 +19,7 @@ import { projects } from "../data/projects";
       <p class="eyebrow">My projects</p>
       <h1>Things I've built</h1>
       <p class="lede">
-        Side projects I build in my own time, mostly tools that live in the terminal.
+        Things I build on my own time. Two live in the terminal and one runs in the browser.
       </p>
     </header>
 
@@ -52,7 +52,8 @@ import { projects } from "../data/projects";
               <p class="desc">{p.description}</p>
               <div class="project-foot">
                 <a class="btn btn-ghost" href={p.repo} rel="noopener">
-                  <Icon name="github" /> View on GitHub
+                  {p.github ? <Icon name="github" /> : <Icon name="arrow" />}
+                  {p.github ? "View on GitHub" : p.linkLabel}
                 </a>
                 {p.note && <span class="note">{p.note}</span>}
               </div>
@@ -62,10 +63,10 @@ import { projects } from "../data/projects";
       }
       <li class="project soon">
         <p class="eyebrow">In the works</p>
-        <h2>More coming soon</h2>
+        <h2>More later</h2>
         <p class="desc">
-          There's always something on the bench. Follow along on{" "}
-          <a href={profile.links.github} rel="noopener">GitHub</a>.
+          I'll post the next one on{" "}
+          <a href={profile.links.github} rel="noopener">GitHub</a> when it's ready.
         </p>
       </li>
     </ul>
@@ -298,6 +299,7 @@ import { projects } from "../data/projects";
 
   async function enhance(card: HTMLElement) {
     const { github, crate, goModule } = card.dataset;
+    if (!github) return;
     const key = `project:${github}`;
     let info = cached(key);
     if (!info) {

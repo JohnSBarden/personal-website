@@ -5,18 +5,18 @@ export const profile = {
   title: "Software Engineering Manager",
   // One-line positioning statement shown directly under the name.
   headline:
-    "I lead engineering teams and build dependable web software — from APIs and data to the front ends people use every day.",
+    "I manage engineers at Hy-Vee. I came up writing full-stack web software, from APIs and data to the front ends on top of them.",
   // Short "who I am" paragraphs under the headline.
   bio: [
-    "I'm a software engineering manager at Hy-Vee with more than a decade of full-stack experience across healthcare, fintech, and retail. I came up through the code, and I still like understanding a system all the way down before I change it.",
-    "I care about the things that keep teams shipping with confidence: well-designed APIs, solid automated testing and CI/CD, and mentoring engineers as they grow.",
+    "I'm a software engineering manager at Hy-Vee, with more than ten years of full-stack work in healthcare, fintech, and retail. I came up through the code, and I still like to understand a system all the way down before I change it.",
+    "I care most about good APIs, solid automated tests and CI/CD, and helping engineers get better at the job.",
   ],
   // Small facts shown beside the portrait.
   stats: [
-    { value: "10+", label: "Years shipping production software" },
+    { value: "10+", label: "Years writing production software" },
   ],
   // Focus areas shown next to the stat on the portrait card.
-  focus: ["Full-Stack Development", "Cross-Team Collaborator", "Team Leader"],
+  focus: ["Full-Stack Development", "Engineering Management", "Mentoring"],
   // Set to an address to show an "Email me" button; leave null to hide it.
   email: null as string | null,
   links: {
