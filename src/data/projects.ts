@@ -25,7 +25,7 @@ export const projects: Project[] = [
   {
     name: "Lineup",
     description:
-      "A daily lineup of web games. You play them in order, log the results, and post them once.",
+      "A daily game aggregator, where you can keep track of all your games, discover new ones, and share once to your group chats.",
     image: lineupShot,
     imageAlt: "Lineup's Today screen on a phone, next to the app's name and tagline",
     repo: "https://lineu.ps",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
   },
   {
     name: "PoCLImon",
-    description: "An idle pet game for the terminal. Supports Kitty, Sixel, and iTerm2 graphics.",
+    description: "Rust tui built with ratatui. Just a fun little terminal pets app.",
     image: poclimonShot,
     imageAlt: "PoCLImon title screen in a terminal",
     github: "JohnSBarden/poclimon",
@@ -44,7 +44,7 @@ export const projects: Project[] = [
   {
     name: "footui",
     description:
-      "A terminal app for browsing football league, club, player, and match data from a local database.",
+      "Soccer schedules, scores, and statistics. Written in Go with Bubble Tea.",
     image: footuiShot,
     imageAlt: "footui's matchday overview showing MLS and Premier League tables and recent results",
     github: "JohnSBarden/footui",

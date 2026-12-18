@@ -5,11 +5,10 @@ export const profile = {
   title: "Software Engineering Manager",
   // One-line positioning statement shown directly under the name.
   headline:
-    "I manage engineers at Hy-Vee. I came up writing full-stack web software, from APIs and data to the front ends on top of them.",
+    "I'm an engineering manager and a technical lead at Hy-Vee.",
   // Short "who I am" paragraphs under the headline.
   bio: [
-    "I'm a software engineering manager at Hy-Vee, with more than ten years of full-stack work in healthcare, fintech, and retail. I came up through the code, and I still like to understand a system all the way down before I change it.",
-    "I care most about good APIs, solid automated tests and CI/CD, and helping engineers get better at the job.",
+    "I'm leading backend rewrites, system overhauls, and customer experience through the full stack as the Customer SME and team lead. I have over 10 years of experience physically writing code, and I am on the leading edge of utilizing new and creating custom tooling at my company (and personally).",
   ],
   // Small facts shown beside the portrait.
   stats: [
