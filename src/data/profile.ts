@@ -33,7 +33,7 @@ export type Role = {
   /** Last title held at the company. */
   title: string;
   summary?: string;
-  /** Projects led, shown in a closed "Projects I led" list under the role. */
+  /** Projects led, shown in a collapsible under the role; the whole role row toggles it. */
   led?: string[];
 };
 

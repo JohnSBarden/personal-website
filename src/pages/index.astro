@@ -47,34 +47,46 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
       </div>
       <ol class="timeline">
         {
-          experience.map((r) => (
-            <li class="role">
+          experience.map((r) => {
+            const meta = (
               <div class="role-meta">
                 <span class="period">{r.span}</span>
               </div>
-              <div class="role-body">
+            );
+            const head = (
+              <>
                 <h3>
                   {r.org}
                   {r.location && <span class="location">{r.location}</span>}
                 </h3>
                 <p class="role-title">{r.title}</p>
                 {r.summary && <p class="role-summary">{r.summary}</p>}
-                {r.led && (
-                  <details class="intern role-led">
-                    <summary>
-                      Projects I led
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 9.3a1 1 0 0 1 1.4 0L12 13.2l3.9-3.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0L6.7 10.7a1 1 0 0 1 0-1.4z" fill="currentColor" /></svg>
-                    </summary>
-                    <ul class="compact-list">
-                      {r.led.map((p) => (
-                        <li>{p}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </div>
-            </li>
-          ))
+              </>
+            );
+            return r.led ? (
+              <li class="role role-expandable">
+                <details class="role-details">
+                  <summary class="role-row">
+                    {meta}
+                    <div class="role-body">
+                      {head}
+                      <svg class="role-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.7 9.3a1 1 0 0 1 1.4 0L12 13.2l3.9-3.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0L6.7 10.7a1 1 0 0 1 0-1.4z" fill="currentColor" /></svg>
+                    </div>
+                  </summary>
+                  <ul class="compact-list role-led-list">
+                    {r.led.map((p) => (
+                      <li>{p}</li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            ) : (
+              <li class="role">
+                {meta}
+                <div class="role-body">{head}</div>
+              </li>
+            );
+          })
         }
         <li class="role role-compact">
           <div class="role-meta">
@@ -263,8 +275,53 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
     color: var(--muted);
     font-size: 15px;
   }
-  .role-led {
-    margin-top: 12px;
+  .role-expandable {
+    display: block;
+    padding-block: 0;
+  }
+  .role-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 24px;
+    padding-block: 28px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .role-row::-webkit-details-marker {
+    display: none;
+  }
+  .role:first-child .role-row {
+    padding-top: 0;
+  }
+  .role-body {
+    position: relative;
+  }
+  .role-expandable .role-body {
+    padding-right: 32px;
+  }
+  .role-chevron {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    width: 22px;
+    height: 22px;
+    color: var(--muted);
+    transition:
+      transform 0.2s var(--ease),
+      color 0.2s;
+  }
+  .role-row:hover .role-chevron {
+    color: var(--ink);
+  }
+  .role-details[open] .role-chevron {
+    transform: rotate(180deg);
+  }
+  .role-led-list {
+    margin: -8px 0 0 174px;
+    padding: 0 0 0 14px;
+    border-left: 1px solid var(--line);
+    margin-bottom: 28px;
   }
   .intern summary {
     display: inline-flex;
@@ -352,9 +409,13 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
     }
   }
   @media (max-width: 600px) {
-    .role {
+    .role,
+    .role-row {
       grid-template-columns: 1fr;
       gap: 6px;
+    }
+    .role-led-list {
+      margin-left: 0;
     }
     .toolkit {
       grid-template-columns: 1fr;
