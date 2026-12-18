@@ -33,6 +33,8 @@ export type Role = {
   /** Last title held at the company. */
   title: string;
   summary?: string;
+  /** Projects led, shown in a closed "Projects I led" list under the role. */
+  led?: string[];
 };
 
 export const experience: Role[] = [
@@ -41,22 +43,39 @@ export const experience: Role[] = [
     span: "2024 — Now",
     location: "Remote",
     title: "Software Engineering Manager",
+    led: [
+      "Pharmacy sales improvements: DoorDash integration, HSA/FSA card acceptance, point of sale enhancement",
+      "Loyalty system rewrite, re-imagining the rewards structure for customers",
+      "Authentication overhaul, moving from vulnerable and legacy systems to state-of-the-art",
+      "Founded the Engineering Culture Committee",
+    ],
   },
   {
     org: "C2FO",
     span: "2022 — 2024",
     location: "Kansas City, MO",
     title: "Senior Software Engineer",
+    led: [
+      "Focus on rounding out individual performance, improving mentorship capabilities, and shoring up weaknesses as a team member",
+    ],
   },
   {
     org: "AGI Digital",
     span: "2020 — 2022",
     title: "Senior Software Engineer",
+    led: [
+      "Visual rendering of complex data systems to translate large amounts of data to end-users",
+      "Lead developer on software for a brand new product, from concept to implementation, working directly with firmware/hardware engineers",
+    ],
   },
   {
-    org: "Cerner",
+    org: "Cerner | Oracle",
     span: "2016 — 2020",
     title: "Associate Senior Software Engineer",
+    led: [
+      "Joint-lead on internal emergency response software rewrite: complete replacement of the system used for latency-sensitive, mission-critical management of the servers driving EMRs and hospital systems",
+      "Introduction to leading projects, gathering requirements, implementation of the development lifecycle end-to-end",
+    ],
   },
 ];
 
