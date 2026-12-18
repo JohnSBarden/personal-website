@@ -1,0 +1,27 @@
+name: Astro preview
+# Deploys the astro branch to its own Firebase Hosting preview channel.
+# Never touches the live site: only `hosting:channel:deploy` is used.
+on:
+  push:
+    branches: [astro]
+  workflow_dispatch:
+
+concurrency:
+  group: astro-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to the "astro" preview channel
+        run: npx --yes firebase-tools hosting:channel:deploy astro --project john-s-barden --expires 30d --non-interactive
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
