@@ -216,7 +216,6 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
     padding: 0;
   }
   .role {
-    position: relative;
     display: grid;
     grid-template-columns: 150px minmax(0, 1fr);
     gap: 24px;
@@ -266,29 +265,6 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
   }
   .role-compact {
     padding-block: 20px;
-  }
-  /* The timeline: one thin line down the dates column, from under each date to the next. */
-  .role::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 58px;
-    bottom: -26px;
-    width: 1px;
-    background: var(--line);
-  }
-  .role:first-child::after {
-    top: 30px;
-  }
-  .role:nth-last-child(3)::after {
-    bottom: -18px;
-  }
-  .role-compact::after {
-    top: 51px;
-    bottom: 0;
-  }
-  .role-compact:last-child::after {
-    display: none;
   }
   .compact-list {
     list-style: none;
@@ -466,9 +442,6 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
     }
     .role-led-list {
       margin-left: 0;
-    }
-    .role::after {
-      display: none;
     }
     .toolkit {
       grid-template-columns: 1fr;
