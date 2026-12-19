@@ -1,0 +1,326 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Icon from "../components/Icon.astro";
+import { profile } from "../data/profile";
+import { projects } from "../data/projects";
+---
+
+<Base
+  title={`Projects — ${profile.name}`}
+  description="Side projects by John S. Barden: Lineup, PoCLImon and footui."
+>
+  <SiteHeader current="projects" />
+
+  <main class="container page">
+    <header class="page-head">
+      <p class="eyebrow">My projects</p>
+      <h1>Things I've built</h1>
+      <p class="lede">
+        Some things I've been working on.
+      </p>
+    </header>
+
+    <ul class="projects">
+      {
+        projects.map((p) => (
+          <li
+            class="project"
+            data-project
+            data-github={p.github}
+            data-crate={p.release?.kind === "crate" ? p.release.name : undefined}
+            data-go-module={p.release?.kind === "go" ? p.release.module : undefined}
+          >
+            <a class="shot" href={p.repo} rel="noopener" tabindex="-1" aria-hidden="true">
+              <Image
+                src={p.image}
+                alt=""
+                data-shot
+                widths={[480, 720, 960, 1280]}
+                sizes="(max-width: 860px) 100vw, 540px"
+              />
+            </a>
+            <div class="project-body">
+              <h2>{p.name}</h2>
+              {p.release && (
+                <p class="release" data-release aria-live="polite">
+                  <span class="release-text">&nbsp;</span>
+                </p>
+              )}
+              <p class="desc">{p.description}</p>
+              <div class="project-foot">
+                <a class="btn btn-ghost" href={p.repo} rel="noopener">
+                  {p.github ? <Icon name="github" /> : <Icon name="arrow" />}
+                  {p.github ? "View on GitHub" : p.linkLabel}
+                </a>
+                {p.note && <span class="note">{p.note}</span>}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+      <li class="project soon">
+        <p class="eyebrow">In the works</p>
+        <h2>More to come</h2>
+        <p class="desc">
+          I'm still working on a few more ideas. I'll keep iterating... come back soon.
+        </p>
+      </li>
+    </ul>
+  </main>
+
+  <SiteFooter />
+</Base>
+
+<style>
+  .page {
+    padding-top: clamp(40px, 8vh, 88px);
+    padding-bottom: clamp(64px, 10vw, 120px);
+  }
+  .page-head {
+    display: grid;
+    gap: 12px;
+    max-width: 640px;
+    margin-bottom: clamp(40px, 6vw, 64px);
+  }
+  .page-head h1 {
+    font-size: clamp(34px, 4.5vw, 52px);
+  }
+  .lede {
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  .projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 24px;
+  }
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    padding: clamp(16px, 2vw, 24px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 4px);
+  }
+  .shot {
+    display: block;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #1e3038;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 18px 40px -24px rgb(42 72 80 / 0.45);
+  }
+  .shot :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s var(--ease);
+  }
+  .project:hover .shot :global(img) {
+    transform: scale(1.02);
+  }
+  .project-body {
+    display: grid;
+    gap: 12px;
+    padding-right: clamp(0px, 2vw, 16px);
+  }
+  .project-body h2 {
+    font-size: clamp(26px, 2.6vw, 32px);
+  }
+  .desc {
+    color: var(--muted);
+  }
+  .release {
+    min-height: 1.6em;
+    margin-top: -6px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+  .release :global(a) {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .release :global(a:hover) {
+    text-decoration: underline;
+  }
+  .desc a {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .project-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 8px;
+  }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .soon {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: clamp(28px, 4vw, 44px);
+    background: transparent;
+    border: 1.5px dashed var(--line);
+    text-align: center;
+    justify-items: center;
+  }
+  .soon h2 {
+    font-size: clamp(22px, 2.4vw, 28px);
+  }
+
+  @media (max-width: 860px) {
+    .project {
+      grid-template-columns: 1fr;
+    }
+    .project-body {
+      padding: 0 4px 8px;
+    }
+  }
+</style>
+
+<script>
+  // Progressive enhancement: the cards ship with a bundled screenshot and no version.
+  // In the browser we fetch the latest published version (crates.io / Go module proxy)
+  // and the README's first non-badge image. Any failure just leaves the static content.
+  type Info = { version?: string; date?: string; href?: string; image?: string };
+
+  const TTL = 10 * 60 * 1000;
+  // UTC so dates match what crates.io and pkg.go.dev show.
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+  function cached(key: string): Info | null {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return null;
+      const { at, data } = JSON.parse(raw);
+      return Date.now() - at < TTL ? data : null;
+    } catch {
+      return null;
+    }
+  }
+  function store(key: string, data: Info) {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data }));
+    } catch {
+      /* storage unavailable */
+    }
+  }
+
+  async function json(url: string) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`${res.status} ${url}`);
+    return res.json();
+  }
+
+  async function crateRelease(name: string): Promise<Info> {
+    const d = await json(`https://crates.io/api/v1/crates/${encodeURIComponent(name)}?include=default_version`);
+    const version: string = d.crate?.default_version ?? d.crate?.max_stable_version;
+    const v = (d.versions ?? []).find((x: { num: string }) => x.num === version);
+    return { version: `v${version}`, date: v?.created_at, href: `https://crates.io/crates/${name}` };
+  }
+
+  async function goRelease(module: string): Promise<Info> {
+    // The module proxy escapes capitals as "!" + lowercase.
+    const escaped = module.replace(/[A-Z]/g, (c) => "!" + c.toLowerCase());
+    const d = await json(`https://proxy.golang.org/${escaped}/@latest`);
+    return { version: d.Version, date: d.Time, href: `https://pkg.go.dev/${module}` };
+  }
+
+  const isBadge = (url: string) => /shields\.io|\/badge\.svg|badgen\.net|\/badges?\//i.test(url);
+
+  async function readmeImage(github: string): Promise<string | undefined> {
+    const base = `https://raw.githubusercontent.com/${github}/HEAD/`;
+    const res = await fetch(base + "README.md");
+    if (!res.ok) return undefined;
+    const md = await res.text();
+    const re = /!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)|<img\b[^>]*?\ssrc=["']([^"']+)["']/gi;
+    for (const m of md.matchAll(re)) {
+      const src = m[1] ?? m[2];
+      if (!src || isBadge(src)) continue;
+      const url = new URL(src, base);
+      // github.com/<o>/<r>/blob/<ref>/path -> raw file
+      if (url.hostname === "github.com" && url.pathname.includes("/blob/")) {
+        return `https://raw.githubusercontent.com${url.pathname.replace("/blob/", "/")}`;
+      }
+      return url.href;
+    }
+    return undefined;
+  }
+
+  function swapImage(img: HTMLImageElement, src: string) {
+    // Preload first so the swap is instant and a failed fetch never shows a broken image.
+    const probe = new Image();
+    probe.onload = () => {
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
+      img.loading = "eager";
+      img.width = probe.naturalWidth;
+      img.height = probe.naturalHeight;
+      img.src = src;
+    };
+    probe.src = src;
+  }
+
+  function showRelease(el: Element, info: Info) {
+    if (!info.version) return;
+    const text = el.querySelector(".release-text");
+    if (!text) return;
+    const a = document.createElement("a");
+    a.href = info.href ?? "#";
+    a.rel = "noopener";
+    a.textContent = info.version;
+    text.textContent = "Latest ";
+    text.append(a);
+    if (info.date) text.append(` · published ${fmt.format(new Date(info.date))}`);
+  }
+
+  async function enhance(card: HTMLElement) {
+    const { github, crate, goModule } = card.dataset;
+    if (!github) return;
+    const key = `project:${github}`;
+    let info = cached(key);
+    if (!info) {
+      const [rel, image] = await Promise.allSettled([
+        crate ? crateRelease(crate) : goModule ? goRelease(goModule) : Promise.resolve({}),
+        github ? readmeImage(github) : Promise.resolve(undefined),
+      ]);
+      info = {
+        ...(rel.status === "fulfilled" ? rel.value : {}),
+        image: image.status === "fulfilled" ? image.value : undefined,
+      };
+      store(key, info);
+    }
+    const release = card.querySelector("[data-release]");
+    if (release) showRelease(release, info);
+    const img = card.querySelector<HTMLImageElement>("[data-shot]");
+    if (img && info.image) swapImage(img, info.image);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-project]").forEach((card) => {
+    enhance(card).catch(() => {
+      /* keep the static fallback */
+    });
+  });
+</script>
