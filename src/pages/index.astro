@@ -322,6 +322,21 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
     padding: 0 0 0 14px;
     border-left: 1px solid var(--line);
     margin-bottom: 28px;
+    gap: 8px;
+  }
+  .role-led-list li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .role-led-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
   }
   .intern summary {
     display: inline-flex;
