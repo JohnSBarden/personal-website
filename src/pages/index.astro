@@ -267,44 +267,28 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
   .role-compact {
     padding-block: 20px;
   }
-  /* The timeline: a dot at each role's dates, joined to the next by a thin line in the gap beside the dates column. */
-  .role::before {
-    content: "";
-    position: absolute;
-    left: 158px;
-    top: 38px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--muted);
-    z-index: 1;
-  }
+  /* The timeline: one thin line down the dates column, from under each date to the next. */
   .role::after {
     content: "";
     position: absolute;
-    left: 161px;
-    top: 41px;
-    bottom: -41px;
+    left: 4px;
+    top: 58px;
+    bottom: -26px;
     width: 1px;
     background: var(--line);
   }
-  .role:first-child::before {
-    top: 10px;
-  }
   .role:first-child::after {
-    top: 13px;
-  }
-  .role-compact::before {
     top: 30px;
   }
-  .role-compact::after {
-    display: none;
-  }
-  .role-compact:last-child::before {
-    display: none;
-  }
   .role:nth-last-child(3)::after {
-    bottom: -33px;
+    bottom: -18px;
+  }
+  .role-compact::after {
+    top: 51px;
+    bottom: 0;
+  }
+  .role-compact:last-child::after {
+    display: none;
   }
   .compact-list {
     list-style: none;
@@ -483,7 +467,6 @@ import { profile, experience, internships, education, toolkit } from "../data/pr
     .role-led-list {
       margin-left: 0;
     }
-    .role::before,
     .role::after {
       display: none;
     }
