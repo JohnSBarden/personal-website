@@ -12,7 +12,7 @@ interface Props {
 }
 
 const {
-  title = `${profile.name} — ${profile.title}`,
+  title = profile.name,
   description = profile.headline,
 } = Astro.props;
 const path = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1");
